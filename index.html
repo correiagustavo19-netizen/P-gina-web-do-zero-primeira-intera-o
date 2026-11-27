@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dr.Zaraki</title>
   <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #6D0B0B;
+      margin: 0;
+      padding: 16px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
     header {
       background-color: #6D0B0B;
       color: white;
@@ -14,27 +23,134 @@
       margin: 0 auto;
       padding: 16px;
       border: 5px solid #000000;
+      position: relative;
+    }
+
+    #btn-tema {
+      background-color: #000000;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 8px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    #btn-tema:hover {
+      background-color: #ffffff;
+      color: #000000;
     }
 
     main {
-      background-color: #FFFF;
+      background-color: #FFFFFF;
       color: #6D0B0B;
       max-width: 950px;
       margin: 0 auto;
-      padding: 16px;
-      
+      padding: 24px;
+      border: 5px solid #000000;
+      border-top: none;
+      transition: background-color 0.3s, color 0.3s, border-color 0.3s;
     }
-    article{
-      display: flex;
 
+    article {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    article:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
     }
 
     img {
       width: 90px;
       height: 90px;
+      object-fit: cover;
+      border: 2px solid #000;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      margin-top: 0;
     }
 
     .artigo-autor {
+      font-weight: bold;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      line-height: 1.6;
+    }
+
+    .btn-like, .btn-dislike {
+      cursor: pointer;
+      padding: 6px 12px;
+      margin-right: 8px;
+      border: 1px solid #6D0B0B;
+      background-color: #fff;
+      color: #6D0B0B;
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    .btn-like.ativo, .btn-dislike.ativo {
+      background-color: #6D0B0B;
+      color: white;
+    }
+
+    /* ================= MODO ESCURO ================= */
+    body.dark-mode {
+      background-color: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    body.dark-mode header {
+      background-color: #4a0606;
+      border-color: #333333;
+    }
+
+    body.dark-mode main {
+      background-color: #1a1a1a;
+      color: #f0f0f0;
+      border-color: #333333;
+    }
+
+    body.dark-mode h2 {
+      color: #ff4d4d;
+    }
+
+    body.dark-mode .artigo-autor {
+      color: #aaaaaa;
+    }
+
+    body.dark-mode article {
+      border-bottom-color: #333333;
+    }
+
+    body.dark-mode img {
+      border-color: #ff4d4d;
+    }
+
+    body.dark-mode .btn-like,
+    body.dark-mode .btn-dislike {
+      background-color: #262626;
+      color: #ffffff;
+      border-color: #ff4d4d;
+    }
+
+    body.dark-mode .btn-like.ativo,
+    body.dark-mode .btn-dislike.ativo {
+      background-color: #ff4d4d;
+      color: #000000;
       font-weight: bold;
     }
   </style>
@@ -44,90 +160,131 @@
   <header>
     <h1>Curiosidades sobre Bleach</h1>
     <p>Vou colocar curiosidades sobre personagens de Bleach.</p>
+    <button id="btn-tema">🌙 Modo Escuro</button>
   </header>
+
   <main>
     <article>
-
       <img src="gustavo.png" alt="Ícone de Ichigo Kurosaki em pixel art" width="80" height="80">
       <div>
         <h2>Introdução</h2>
-        <p class="artigo autor">Por: Gustavo Correia</p>
-        <p>Olá! Bem vindos a minha página de Bleach, eu sou o Dr.Urahara e aqui vou falar de curiosidades sobre
-          os personagens dessa obra.</p>
-        <button>👍 <span>0</span></button>
-        <button>👎 <span>0</span></button>
+        <p class="artigo-autor">Por: Gustavo Correia</p>
+        <p>Olá! Bem-vindos à minha página de Bleach, eu sou o Dr.Zaraki e aqui vou falar de curiosidades sobre os personagens dessa obra.</p>
+        <button class="btn-like">👍 <span>0</span></button>
+        <button class="btn-dislike">👎 <span>0</span></button>
       </div>
     </article>
+
     <article>
-      <img src="gustavo.png" alt="Ícone de Ichigo Kurosaki em pixel art" width="80" height="80">
+      <img src="ichigo.png" alt="Ícone de Ichigo Kurosaki em pixel art" width="80" height="80">
       <div>
         <h2>Ichigo</h2>
-        <p class="artigo autor">Por: Gustavo Correia</p>
-        <p>
-• Nome com duplo sentido: Significa "aquele que protege", mas também soa como "morango" em japonês, inspirando seu cabelo laranja.
-• Ligação com o número 15: Ichi (1) e Go (5) formam o número 15, que é sua idade inicial, o dia de seu aniversário (15 de julho) e aparece em suas roupas e quarto.
-• Visual descartado: Ele seria originalmente um nerd de cabelos pretos e óculos, mas mudou para contrastar com Rukia Kuchiki.
-• Gostos e hábitos: Ama chocolate e comida apimentada, admira William Shakespeare e Al Pacino, e sempre chama os amigos pelo sobrenome.
-• Protagonismo: É o personagem que mais aparece nas capas do mangá Bleach.
-.</p>
-        <button>👍 <span>0</span></button>
-        <button>👎 <span>0</span></button>
+        <p class="artigo-autor">Por: Gustavo Correia</p>
+        <ul>
+          <li><strong>Nome com duplo sentido:</strong> Significa "aquele que protege", mas também soa como "morango" em japonês, inspirando seu cabelo laranja.</li>
+          <li><strong>Ligação com o número 15:</strong> Ichi (1) e Go (5) formam o número 15, que é sua idade inicial, o dia de seu aniversário (15 de julho) e aparece em suas roupas e quarto.</li>
+          <li><strong>Visual descartado:</strong> Ele seria originalmente um nerd de cabelos pretos e óculos, mas mudou para contrastar com Rukia Kuchiki.</li>
+          <li><strong>Gostos e hábitos:</strong> Ama chocolate e comida apimentada, admira William Shakespeare e Al Pacino, e sempre chama os amigos pelo sobrenome.</li>
+          <li><strong>Protagonismo:</strong> É o personagem que mais aparece nas capas do mangá Bleach.</li>
+        </ul>
+        <button class="btn-like">👍 <span>0</span></button>
+        <button class="btn-dislike">👎 <span>0</span></button>
       </div>
     </article>
-     <article>
 
+    <article>
       <img src="rukia.jpeg" alt="rukia em pixel art" width="80" height="80">
       <div>
         <h2>Rukia</h2>
-        <p class="artigo autor">Por: Gustavo Correia</p>
-        <p>
-• Origem da obra: Foi a primeira personagem criada para Bleach.
-• Quase protagonista: Seria a heroína principal nos rascunhos originais e lutaria usando uma foice.
-• Espada mais bela: Sua Zanpakutō (Sode no Shirayuki) é considerada a mais bonita da Soul Society.
-• Aparência: Mede apenas 1,44 m e pesa 33 kg.
-• Personalidade e hábitos: É inteligente e adorada pelos fãs, mas é uma péssima desenhista e não entende nada sobre o mundo moderno.
-.</p>
-        <button>👍 <span>0</span></button>
-        <button>👎 <span>0</span></button>
+        <p class="artigo-autor">Por: Gustavo Correia</p>
+        <ul>
+          <li><strong>Origem da obra:</strong> Foi a primeira personagem criada para Bleach.</li>
+          <li><strong>Quase protagonista:</strong> Seria a heroína principal nos rascunhos originais e lutaria usando uma foice.</li>
+          <li><strong>Espada mais bela:</strong> Sua Zanpakutō (Sode no Shirayuki) é considerada a mais bonita da Soul Society.</li>
+          <li><strong>Aparência:</strong> Mede apenas 1,44 m e pesa 33 kg.</li>
+          <li><strong>Personalidade e hábitos:</strong> É inteligente e adorada pelos fãs, mas é uma péssima desenhista e não entende nada sobre o mundo moderno.</li>
+        </ul>
+        <button class="btn-like">👍 <span>0</span></button>
+        <button class="btn-dislike">👎 <span>0</span></button>
       </div>
     </article>
+
     <article>
-      <img src="gustavo.png" alt="Ícone de Ichigo Kurosaki em pixel art" width="80" height="80">
+      <img src="zaraki.png" alt="Ícone de Zaraki em pixel art" width="80" height="80">
       <div>
-        <h2>Introdução</h2>
-        <p class="artigo autor">Por: Gustavo Correia</p>
-        <p>Olá! Bem vindos a minha página de Bleach, eu sou o Dr.Urahara e aqui vou falar da história e curiosidades sobre
-          os personagens dessa obra.</p>
-        <button>👍 <span>0</span></button>
-        <button>👎 <span>0</span></button>
+        <h2>Zaraki</h2>
+        <p class="artigo-autor">Por: Gustavo Correia</p>
+        <p>Zaraki Kenpachi é o 11º capitão da 11ª Divisão que limita o próprio poder para prolongar as batalhas.</p>
+        <ul>
+          <li><strong>Limitação proposital:</strong> Usa um tapa-olho que suga sua energia, sinos no cabelo para avisar os inimigos e luta com uma mão só para tornar os combates mais equilibrados.</li>
+          <li><strong>Origem:</strong> Cresceu sem nome no violento Distrito 80 (Zaraki), adotando esse sobrenome e o título "Kenpachi" (dado ao shinigami mais forte).</li>
+          <li><strong>Ascensão:</strong> Virou capitão ao matar seu antecessor na frente de testemunhas, sem precisar dominar sua zanpakutō.</li>
+          <li><strong>Evolução:</strong> Só despertou sua Shikai (Nozarashi) e Bankai muito depois, durante a Guerra Sangrenta dos Mil Anos.</li>
+          <li><strong>Visual:</strong> Lava o cabelo apenas com sabão para mantê-lo espetado e rígido.</li>
+        </ul>
+        <button class="btn-like">👍 <span>0</span></button>
+        <button class="btn-dislike">👎 <span>0</span></button>
       </div>
     </article>
   </main>
 
-<script>
-  const botoes = document.querySelectorAll("button");
+  <script>
+    // 1. Lógica do Modo Escuro
+    const btnTema = document.getElementById("btn-tema");
+    btnTema.addEventListener("click", function () {
+      document.body.classList.toggle("dark-mode");
 
-  botoes.forEach(function (botao) {
-    let curtiu = false;
-    botao.addEventListener("click", botaoClicado);
-
-    function botaoClicado() {
-      console.log("fui clicado");
-      let texto = botao.querySelector("span");
-
-      if (curtiu === false){
-        texto.textContent++;
-        curtiu = true;
+      if (document.body.classList.contains("dark-mode")) {
+        btnTema.textContent = "☀️ Modo Claro";
       } else {
-        texto.textContent --;
-        curtiu = false;
+        btnTema.textContent = "🌙 Modo Escuro";
       }
-         } 
-           
-           
-         })
+    });
 
+    // 2. Lógica dos botões de Like e Dislike por artigo
+    const artigos = document.querySelectorAll("article");
 
-</script>
+    artigos.forEach(function (artigo) {
+      const btnLike = artigo.querySelector(".btn-like");
+      const btnDislike = artigo.querySelector(".btn-dislike");
+
+      btnLike.addEventListener("click", function () {
+        const spanLike = btnLike.querySelector("span");
+        const spanDislike = btnDislike.querySelector("span");
+
+        if (btnLike.classList.contains("ativo")) {
+          spanLike.textContent = Number(spanLike.textContent) - 1;
+          btnLike.classList.remove("ativo");
+        } else {
+          spanLike.textContent = Number(spanLike.textContent) + 1;
+          btnLike.classList.add("ativo");
+
+          if (btnDislike.classList.contains("ativo")) {
+            spanDislike.textContent = Number(spanDislike.textContent) - 1;
+            btnDislike.classList.remove("ativo");
+          }
+        }
+      });
+
+      btnDislike.addEventListener("click", function () {
+        const spanLike = btnLike.querySelector("span");
+        const spanDislike = btnDislike.querySelector("span");
+
+        if (btnDislike.classList.contains("ativo")) {
+          spanDislike.textContent = Number(spanDislike.textContent) - 1;
+          btnDislike.classList.remove("ativo");
+        } else {
+          spanDislike.textContent = Number(spanDislike.textContent) + 1;
+          btnDislike.classList.add("ativo");
+
+          if (btnLike.classList.contains("ativo")) {
+            spanLike.textContent = Number(spanLike.textContent) - 1;
+            btnLike.classList.remove("ativo");
+          }
+        }
+      });
+    });
+  </script>
 </body>
+
 </html>
